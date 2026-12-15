@@ -8,7 +8,15 @@
     <title>Current Daily Thread</title>
     <script>
       {%- assign daily = site.data.dailies | sort: 'date' | reverse | first -%}
-      location.href = '{{daily.link}}';
+      function isToday(dateString) {
+        const today = new Date().toLocaleDateString('en-CA', {timeZone: 'America/Los_Angeles'});
+        return dateString === today;
+      }
+      if (isToday('{{daily.link}}')) {
+        location.href = '{{daily.link}}';
+      } else {
+        location.href = 'https://reddit.com/r/ethereum/about/sticky/?num=2';
+      }
     </script>
     <style>
       html, body {
